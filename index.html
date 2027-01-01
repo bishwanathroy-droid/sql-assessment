@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Assessment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>SQL Assessment</h1>
+  <div id="timer" class="hidden" role="timer">30:00</div>
+</header>
+<main>
+  <section id="start" class="card narrow">
+    <h2>Before you begin</h2>
+    <ul>
+      <li>30 multiple-choice questions, 30 minutes, one question per page.</li>
+      <li>Use desktop Chrome or Edge.</li>
+      <li>Share your <b>entire screen</b> and keep your <b>camera on</b> for the whole test.</li>
+      <li>Snapshots of your camera and screen are saved about once a minute for review.</li>
+      <li>Tab switches and interruptions are recorded. Close private apps and notifications first.</li>
+      <li>One attempt per email. The test submits automatically when time is up.</li>
+    </ul>
+    <label class="f" for="email">Email ID (the one you were invited on)</label>
+    <div class="row"><input id="email" type="email" placeholder="name@example.com" autocomplete="email"><button class="alt" id="btnCode">Send code</button></div>
+    <label class="f" for="code">6-digit code from your email</label>
+    <input id="code" class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+    <div class="step" id="stepScreen"><div><b>1. Share entire screen</b><span>Choose "Entire screen", not a tab or window.</span></div><button class="alt" id="btnScreen">Share</button></div>
+    <div class="step" id="stepCam"><div><b>2. Turn on camera</b><span>Allow camera access when asked.</span></div><button class="alt" id="btnCam">Turn on</button></div>
+    <video id="preview" class="hidden" autoplay muted playsinline style="max-width:220px;margin-top:10px"></video>
+    <label class="consent"><input type="checkbox" id="consent"><span>I agree that snapshots of my camera and screen, my email and my answers are stored and reviewed for this assessment.</span></label>
+    <p class="msg" id="startMsg" role="alert"></p>
+    <button id="btnStart" disabled>Start test</button>
+  </section>
+
+  <section id="exam" class="exam hidden">
+    <div class="card">
+      <span class="tag" id="qNum"></span><span class="tag" id="qLevel"></span><span class="tag" id="qTopic"></span>
+      <p class="qtext" id="qText"></p>
+      <pre id="qCode"></pre>
+      <div id="qOpts" role="radiogroup" aria-labelledby="qText"></div>
+      <div class="nav">
+        <button class="alt" id="btnPrev">Previous</button>
+        <button class="alt" id="btnClear">Clear answer</button>
+        <button id="btnNext">Next</button>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="card"><video id="cam" autoplay muted playsinline></video><p class="status">Camera and screen share active</p><p class="status" id="saveStatus" aria-live="polite"></p></div>
+      <div class="card">
+        <b id="progress"></b>
+        <div class="grid" id="palette"></div>
+        <button id="btnSubmit" style="width:100%">Submit test</button>
+      </div>
+      <div class="card"><details><summary>Schema reference</summary>
+        <pre style="margin-top:8px;font-size:12px">dept(deptno PK, dname, loc)
+emp(empno PK, ename, job, mgr,
+    hiredate, sal, comm,
+    deptno FK -> dept)
+salgrade(grade PK, losal, hisal)</pre></details></div>
+    </aside>
+  </section>
+
+  <section id="result" class="card narrow hidden"></section>
+</main>
+
+<div class="overlay hidden" id="blocker" role="alertdialog" aria-modal="true">
+  <div class="card"><h2>Test paused</h2><p id="blockMsg"></p><p class="msg" id="blockErr"></p>
+  <button id="fixScreen">Share screen again</button> <button id="fixCam">Turn camera on</button></div>
+</div>
+<div class="overlay hidden" id="confirm" role="dialog" aria-modal="true">
+  <div class="card"><h2>Submit the test?</h2><p id="confirmMsg"></p><br>
+  <button id="yes">Submit</button> <button class="alt" id="no">Go back</button></div>
+</div>
+
+<video id="screenVideo" class="off" autoplay muted playsinline aria-hidden="true"></video>
+<script src="script.js"></script>
+</body>
+</html>
